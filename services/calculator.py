@@ -1,4 +1,4 @@
-# Модуль расчета стоимости заказа ИС "OrderService" (Версия 1.2.0)
+# Модуль расчета стоимости заказа ИС "OrderService" (Версия 1.2.1)
 
 VAT_RATE = 0.20  # НДС 20%
 
@@ -13,12 +13,15 @@ def calculate_order_total(order: dict) -> float:
     items = order.get("items", [])
     subtotal = 0.0
     for item in items:
+        if item["price"] < 0:
+            raise ValueError(f"Недопустимая цена товара: {item['price']}")
         subtotal += item["price"] * item["qty"]
 
-    # ОШИБКА 1: НДС начисляется ДО применения скидки (нарушение ТЗ)
-    total_with_vat = subtotal * (1 + VAT_RATE)
-
+    # ИСПРАВЛЕНИЕ 1: Сначала применяется скидка
     if subtotal > 5000:
-        total_with_vat = total_with_vat * 0.90
+        subtotal = subtotal * 0.90
+
+    # Затем начисляется НДС на сумму со скидкой
+    total_with_vat = subtotal * (1 + VAT_RATE)
 
     return round(total_with_vat, 2)
