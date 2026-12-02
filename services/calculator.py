@@ -1,6 +1,6 @@
 # Модуль расчета стоимости заказа ИС "OrderService" (Версия 1.3.0 - ВЕТКА ПРОМОКОДА)
 
-VAT_RATE = 0.20  # НДС 20%
+VAT_RATE = 0.20 # НДС 20% feature
 
 def calculate_order_total(order: dict) -> float:
     """
